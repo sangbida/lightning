@@ -172,7 +172,8 @@ const char *plugin_hook_register(struct plugin *plugin,
 		break;
 
 	/* Nothing else is valid (yet?) */
-	default:
+	case JSMN_OBJECT:
+	case JSMN_ARRAY:
 		abort();
 	}
 
