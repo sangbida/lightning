@@ -287,7 +287,7 @@ def test_inner_integer_switch_keeps_its_default():
 
 def take_hits(code):
     return [m.group(1) or m.group(2) for m in check_take_parent.TAKE.finditer(
-        check_take_parent.code_only(code))]
+        added_lines.code_only(code))]
 
 
 def test_take_of_null_allocation_passes():
@@ -311,7 +311,7 @@ def test_take_of_variable_allocated_off_tmpctx():
 
 def wire_take_hits(code):
     return list(check_take_parent.wire_takes(
-        check_take_parent.code_only(code)))
+        added_lines.code_only(code)))
 
 
 def test_take_wrapping_a_wire_call_passes():
@@ -369,7 +369,7 @@ def test_macro_continuation_passes():
 
 def defined(code):
     return [name for _, name in check_unused_functions.definitions(
-        check_unused_functions.code_only(code))]
+        added_lines.code_only(code))]
 
 
 def test_definition_at_margin_is_found():
@@ -406,4 +406,4 @@ def test_indented_prototype_is_not_a_use():
 def test_declaration_after_comment_is_not_a_use():
     line = '/* Helper for foo. */ void foo(int x);'
     assert not check_unused_functions.is_use(
-        check_unused_functions.code_only(line), 'foo')
+        added_lines.code_only(line), 'foo')
